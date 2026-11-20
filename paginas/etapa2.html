@@ -144,5 +144,11 @@
     </form>
   </main>
   <script src="../js/etapa2.js" type="module"></script>
+<script type="module">
+  import { generar, recuperar } from "../js/sessionstorage.js";
+  let datos =recuperar()
+  console.log(datos)
+</script>
 </body>
 </html>
+

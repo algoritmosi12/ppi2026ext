@@ -8,8 +8,11 @@ btnComenzar.addEventListener("click",()=>{
         username.focus();
         return;
     }
-
-    generar({username: nombre})
+const datos ={"username": nombre,
+    "presu":20000,
+    "tiempo": 64800
+}
+    generar(datos)
     redireccion(btnComenzar.value)
 });
 username.addEventListener("input", () => {
