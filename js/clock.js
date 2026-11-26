@@ -1,40 +1,46 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const tiempoTotalEl = document.getElementById('reloj');
-  const tiempoEtapaEl = document.getElementById('tiempoetapa');
 
-  let segTotal = 20 * 60; // 20 minutos
-  let segEtapa = 3 * 60;  // 3 minutos por etapa
+let min= 18;
+let seg= 0;
+export function relojgeneral(reloj){
 
-  function formatear(s) {
-    const m = Math.floor(s / 60).toString().padStart(2, '0');
-    const r = (s % 60).toString().padStart(2, '0');
-    return `${m}:${r}`;
+
+ const contador = setInterval(() =>{ 
+  if(seg===0 && min > 0 ) {
+    seg=59;
+    min--;
+  }else if (seg > 0){
+    seg --;
+  } else { 
+    clearInterval(contador);
   }
-
-  // Mostrar tiempo inicial
-  tiempoTotalEl.textContent = formatear(segTotal);
-  tiempoEtapaEl.textContent = formatear(segEtapa);
-
-  const Reloj = setInterval(() => {
-    // Descontar segundos si son mayores a 0
-    if (segTotal > 0) segTotal--;
-    if (segEtapa > 0) segEtapa--;
-
-    // Actualizar pantalla
-    tiempoTotalEl.textContent = formatear(segTotal);
-    tiempoEtapaEl.textContent = formatear(segEtapa);
-
-    // Frenar todo cuando el tiempo total llegue a cero
-    if (segTotal === 0) {
-      clearInterval(Reloj);
-    }
-  }, 1000);
-
-  // Función opcional para reiniciar solo el tiempo de la etapa al avanzar de fase
-  function reiniciarTiempoEtapa(nuevosMinutos) {
-    segEtapa = nuevosMinutos * 60;
-    tiempoEtapaEl.textContent = formatear(segEtapa);
+  if(seg < 10 ){
+    reloj.textContent= min + ":0" + seg; 
+    
+  }else{
+     reloj.textContent= min + ":" + seg;
   }
-});
+  
+},1000)
+}
 
 
+const etapa = document.getElementById("tiempoEtapa");
+let minutos= 3;
+let segundos= 0;
+const contar = setInterval(() =>{ 
+  if(segundos===0 && minutos > 0 ) {
+    segundos=59;
+    minutos--;
+  }else if (segundos > 0){
+    segundos --;
+  } else { 
+    clearInterval(contar);
+  }
+  if(segundos < 10 ){
+    etapa.textContent= minutos + ":0" + segundos; 
+    
+  }else{
+     etapa.textContent= minutos + ":" + segundos;
+  }
+  etapa.textContent= minutos + ":" + segundos;
+},1000)

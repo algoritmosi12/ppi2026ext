@@ -1,7 +1,8 @@
-import { recuperar, generar } from "./sessionStorage.js";
-import { redireccion } from "./Rutas.js";
+import {recuperar} from "./sessionStorage.js";
+import{redireccion} from "./Rutas.js";
 const btnConfirmar = document.getElementById("btnConfirmar");
 const nombreUsuario = document.getElementById("nombreUsuario");
+const reloj = document.getElementById("reloj");
 const partida = recuperar();
 const p1 = document.getElementsByName("p1");
 const p2 = document.getElementsByName("p2");
@@ -48,6 +49,8 @@ if (partida && typeof partida.username === "string") {
     nombreUsuario.textContent = partida.username;
 }
 
+relojgeneral(reloj);
+
 btnConfirmar.addEventListener("click", (event) => {
  event.preventDefault();
 
@@ -67,6 +70,3 @@ presupuesto.textContent = partida.presu;
 generar(partida)
    // redireccion(btnConfirmar.value);
 });
-
-
-
