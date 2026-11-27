@@ -1,5 +1,6 @@
-
-let min= 18;
+import {recuperar,generar} from "./sessionStorage.js";
+const partida = recuperar();
+let min=Math.floor(partida.tiempo / 60);
 let seg= 0;
 export function relojgeneral(reloj){
 
