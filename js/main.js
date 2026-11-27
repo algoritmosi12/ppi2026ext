@@ -3,19 +3,14 @@ import {redireccion} from "./Rutas.js";
 const username = document.getElementById("usuario");
 const btnComenzar=document.getElementById("btnComenzar");
 btnComenzar.addEventListener("click",()=>{
-    const nombre = username.value.trim();
-    if (!nombre) {
-        username.focus();
+    const nombre = username.value;
+    if (nombre == "") {
         return;
     }
-const datos ={"username": nombre,
-    "presu":20000,
-    "tiempo": 64800
-}
-    generar(datos)
+
+    generar({username: nombre, presupuesto: 20000, tiempo: 18 * 60, etapa: 0})
     redireccion(btnComenzar.value)
 });
 username.addEventListener("input", () => {
-    btnComenzar.disabled = username.value.trim() === "";
+    btnComenzar.disabled = username.value === "";
 });
-
